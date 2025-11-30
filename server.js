@@ -12,8 +12,8 @@ app.use(express.json()); // Parses JSON body from the frontend
 const db = mysql.createConnection({
   host: 'localhost',      // Your MySQL host
   user: 'root',           // Your MySQL username
-  password: 'Kanna$', // Your MySQL password
-  database: 'project_demo' // Your database name
+  password: 'kdevops', // Your MySQL password
+  database: 'db_react_connect' // Your database name
 });
 
 db.connect(err => {
@@ -21,7 +21,7 @@ db.connect(err => {
     console.error('Error connecting to the database:', err);
     return;
   }
-  console.log('Connected to MySQL database: project_demo');
+  console.log('Connected to MySQL database: db_react_connect');
 });
 
 // Define the login route
@@ -31,7 +31,7 @@ app.post('/api/login', (req, res) => {
   // IMPORTANT: This is a basic example. In a real application, you must 
   // HASH passwords using libraries like bcrypt both when storing them 
   // and when validating them.
-  const query = 'SELECT * FROM user_login WHERE user_name = ? AND password = ?';
+  const query = 'SELECT * FROM table_user_login WHERE user_name = ? AND password = ?';
   
   db.query(query, [username, password], (err, results) => {
     if (err) {
